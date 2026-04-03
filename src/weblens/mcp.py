@@ -48,6 +48,8 @@ def tool_definition() -> dict[str, Any]:
                 "render_js": {"type": "boolean", "default": False},
                 "render_wait": {"type": "number", "default": 0.75},
                 "render_timeout": {"type": "number"},
+                "render_scroll": {"type": "integer", "default": 0},
+                "render_scroll_to_bottom": {"type": "boolean", "default": False},
                 "browser_executable": {"type": "string"},
             },
             "required": ["url"],
@@ -152,6 +154,8 @@ def _handle_tool_call(params: dict[str, Any]) -> dict[str, Any]:
             render_js=arguments.get("render_js", False),
             render_wait=arguments.get("render_wait", 0.75),
             render_timeout=arguments.get("render_timeout"),
+            render_scroll=arguments.get("render_scroll", 0),
+            render_scroll_to_bottom=arguments.get("render_scroll_to_bottom", False),
             browser_executable=arguments.get("browser_executable"),
         )
     except WeblensError as exc:

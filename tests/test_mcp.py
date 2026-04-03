@@ -22,6 +22,8 @@ class MCPTests(unittest.TestCase):
         self.assertIn("render_js", tool["inputSchema"]["properties"])
         self.assertIn("render_wait", tool["inputSchema"]["properties"])
         self.assertIn("render_timeout", tool["inputSchema"]["properties"])
+        self.assertIn("render_scroll", tool["inputSchema"]["properties"])
+        self.assertIn("render_scroll_to_bottom", tool["inputSchema"]["properties"])
         self.assertIn("browser_executable", tool["inputSchema"]["properties"])
 
     def test_tools_call_returns_markdown_content(self) -> None:
@@ -52,6 +54,8 @@ class MCPTests(unittest.TestCase):
                             "render_js": True,
                             "render_wait": 1.25,
                             "render_timeout": 10.0,
+                            "render_scroll": 3,
+                            "render_scroll_to_bottom": True,
                             "browser_executable": "/tmp/chrome",
                         },
                     },
@@ -67,6 +71,8 @@ class MCPTests(unittest.TestCase):
             render_js=True,
             render_wait=1.25,
             render_timeout=10.0,
+            render_scroll=3,
+            render_scroll_to_bottom=True,
             browser_executable="/tmp/chrome",
         )
 

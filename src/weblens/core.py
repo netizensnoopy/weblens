@@ -29,11 +29,15 @@ def _normalize_render_settings(
     *,
     render_wait: float = DEFAULT_RENDER_WAIT,
     render_timeout: float | None = None,
+    render_scroll: int = 0,
     request_timeout: float,
-) -> tuple[float, float]:
+) -> tuple[float, float, int]:
     normalized_wait = float(render_wait)
+    normalized_scroll = int(render_scroll)
     if normalized_wait < 0:
         raise ValueError("render_wait cannot be negative")
+    if normalized_scroll < 0:
+        raise ValueError("render_scroll cannot be negative")
 
     if render_timeout is None:
         normalized_timeout = request_timeout
@@ -42,7 +46,7 @@ def _normalize_render_settings(
         if normalized_timeout <= 0:
             raise ValueError("render_timeout must be greater than zero")
 
-    return normalized_wait, normalized_timeout
+    return normalized_wait, normalized_timeout, normalized_scroll
 
 
 def _fetch_rendered_markdown(
@@ -51,6 +55,8 @@ def _fetch_rendered_markdown(
     options: RequestOptions,
     render_wait: float,
     render_timeout: float,
+    render_scroll: int,
+    render_scroll_to_bottom: bool,
     browser_executable: str | None = None,
     render_debug: RenderDebugInfo | None = None,
 ) -> str:
@@ -62,6 +68,8 @@ def _fetch_rendered_markdown(
         browser_executable=browser_executable,
         timeout=render_timeout,
         wait=render_wait,
+        render_scroll=render_scroll,
+        render_scroll_to_bottom=render_scroll_to_bottom,
     )
     if render_debug is not None:
         render_debug.record(page, requested_url=url)
@@ -84,12 +92,15 @@ def _fetch_one(
     render_js: bool = False,
     render_wait: float = DEFAULT_RENDER_WAIT,
     render_timeout: float | None = None,
+    render_scroll: int = 0,
+    render_scroll_to_bottom: bool = False,
     browser_executable: str | None = None,
     render_debug: RenderDebugInfo | None = None,
 ) -> str:
-    normalized_render_wait, normalized_render_timeout = _normalize_render_settings(
+    normalized_render_wait, normalized_render_timeout, normalized_render_scroll = _normalize_render_settings(
         render_wait=render_wait,
         render_timeout=render_timeout,
+        render_scroll=render_scroll,
         request_timeout=options.timeout,
     )
     request_options = _options_for_url(options, url, cache)
@@ -100,6 +111,8 @@ def _fetch_one(
             options=request_options,
             render_wait=normalized_render_wait,
             render_timeout=normalized_render_timeout,
+            render_scroll=normalized_render_scroll,
+            render_scroll_to_bottom=render_scroll_to_bottom,
             browser_executable=browser_executable,
             render_debug=render_debug,
         )
@@ -138,6 +151,8 @@ def fetch(
     render_js: bool = False,
     render_wait: float = DEFAULT_RENDER_WAIT,
     render_timeout: float | None = None,
+    render_scroll: int = 0,
+    render_scroll_to_bottom: bool = False,
     browser_executable: str | None = None,
     render_debug: RenderDebugInfo | None = None,
 ) -> str:
@@ -154,6 +169,8 @@ def fetch(
         render_js=render_js,
         render_wait=render_wait,
         render_timeout=render_timeout,
+        render_scroll=render_scroll,
+        render_scroll_to_bottom=render_scroll_to_bottom,
         browser_executable=browser_executable,
         render_debug=render_debug,
     )
@@ -172,6 +189,8 @@ def fetch_many(
     render_js: bool = False,
     render_wait: float = DEFAULT_RENDER_WAIT,
     render_timeout: float | None = None,
+    render_scroll: int = 0,
+    render_scroll_to_bottom: bool = False,
     browser_executable: str | None = None,
     render_debug: RenderDebugInfo | None = None,
 ) -> list[str] | list[str | WeblensError]:
@@ -202,6 +221,8 @@ def fetch_many(
                         render_js=render_js,
                         render_wait=render_wait,
                         render_timeout=render_timeout,
+                        render_scroll=render_scroll,
+                        render_scroll_to_bottom=render_scroll_to_bottom,
                         browser_executable=browser_executable,
                         render_debug=render_debug,
                     )
@@ -224,6 +245,8 @@ def fetch_many(
                 render_js=render_js,
                 render_wait=render_wait,
                 render_timeout=render_timeout,
+                render_scroll=render_scroll,
+                render_scroll_to_bottom=render_scroll_to_bottom,
                 browser_executable=browser_executable,
                 render_debug=render_debug,
             ): index

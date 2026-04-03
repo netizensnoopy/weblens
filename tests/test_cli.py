@@ -67,6 +67,8 @@ class CLITests(unittest.TestCase):
             render_js=False,
             render_wait=0.75,
             render_timeout=None,
+            render_scroll=0,
+            render_scroll_to_bottom=False,
             browser_executable=None,
             render_debug=None,
         )
@@ -83,6 +85,9 @@ class CLITests(unittest.TestCase):
                     "1.5",
                     "--render-timeout",
                     "12",
+                    "--render-scroll",
+                    "3",
+                    "--render-scroll-to-bottom",
                     "--browser-executable",
                     "/tmp/chrome",
                 ]
@@ -98,6 +103,8 @@ class CLITests(unittest.TestCase):
             render_js=True,
             render_wait=1.5,
             render_timeout=12.0,
+            render_scroll=3,
+            render_scroll_to_bottom=True,
             browser_executable="/tmp/chrome",
             render_debug=None,
         )
@@ -117,6 +124,10 @@ class CLITests(unittest.TestCase):
             info.ready_state = "complete"
             info.visible_text_length = 42
             info.html_length = 1234
+            info.requested_scroll_steps = 3
+            info.scroll_to_bottom = False
+            info.completed_scroll_steps = 2
+            info.scroll_stop_reason = "stable_page"
             info.visible_text_preview = "Spotify\nPlay millions of songs"
             info.rendered_html = "<html><body>Spotify</body></html>"
             raise BlockedError("request blocked")
@@ -136,6 +147,8 @@ class CLITests(unittest.TestCase):
         self.assertEqual(stdout.getvalue(), "")
         self.assertIn("Render debug:", stderr.getvalue())
         self.assertIn("final_url: https://open.spotify.com/", stderr.getvalue())
+        self.assertIn("completed_scroll_steps: 2", stderr.getvalue())
+        self.assertIn("scroll_stop_reason: stable_page", stderr.getvalue())
         self.assertIn("saved rendered html to", stderr.getvalue())
         self.assertIn("BlockedError: request blocked", stderr.getvalue())
         self.assertEqual(

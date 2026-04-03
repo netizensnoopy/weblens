@@ -124,6 +124,30 @@ This helps you answer:
 - how much visible text was there?
 - what HTML did Chromium actually render?
 
+### 4. Load More Of The Current Page
+
+If a page lazy-loads content as you move down, Weblens can scroll in bounded render mode.
+
+Use a small bounded step count for feeds or lazy pages:
+
+```bash
+weblens https://example.com/feed \
+  --render-js \
+  --render-scroll 3 \
+  --browser-executable "$WEBLENS_CHROME"
+```
+
+Use bounded scroll-to-bottom for long but finite pages:
+
+```bash
+weblens https://example.com/long-page \
+  --render-js \
+  --render-scroll-to-bottom \
+  --browser-executable "$WEBLENS_CHROME"
+```
+
+This is still read-only and bounded. It is meant to load more of the current page, not to crawl or chase infinite timelines forever.
+
 ## Practical Examples
 
 ### Example: Docs Page
@@ -155,6 +179,7 @@ weblens https://example.com \
 weblens https://www.spotify.com/ \
   --render-js \
   --render-wait 5 \
+  --render-scroll-to-bottom \
   --browser-executable "$WEBLENS_CHROME"
 ```
 

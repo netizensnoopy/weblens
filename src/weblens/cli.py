@@ -45,6 +45,11 @@ def _format_render_debug(info: RenderDebugInfo) -> str:
         f"- visible_text_length: {info.visible_text_length}",
         f"- html_length: {info.html_length}",
     ]
+    if info.requested_scroll_steps or info.scroll_to_bottom or info.completed_scroll_steps or info.scroll_stop_reason:
+        lines.append(f"- requested_scroll_steps: {info.requested_scroll_steps}")
+        lines.append(f"- scroll_to_bottom: {info.scroll_to_bottom}")
+        lines.append(f"- completed_scroll_steps: {info.completed_scroll_steps}")
+        lines.append(f"- scroll_stop_reason: {info.scroll_stop_reason or 'n/a'}")
     if info.visible_text_preview:
         lines.append("- visible_text_preview:")
         lines.append(info.visible_text_preview)
@@ -61,6 +66,8 @@ def build_parser() -> argparse.ArgumentParser:
     parser.add_argument("--render-js", action="store_true")
     parser.add_argument("--render-wait", type=float, default=0.75)
     parser.add_argument("--render-timeout", type=float)
+    parser.add_argument("--render-scroll", type=int, default=0)
+    parser.add_argument("--render-scroll-to-bottom", action="store_true")
     parser.add_argument("--browser-executable")
     parser.add_argument("--debug-render", action="store_true")
     parser.add_argument("--debug-render-html")
@@ -92,6 +99,8 @@ def main(argv: list[str] | None = None) -> int:
             render_js=args.render_js,
             render_wait=args.render_wait,
             render_timeout=args.render_timeout,
+            render_scroll=args.render_scroll,
+            render_scroll_to_bottom=args.render_scroll_to_bottom,
             browser_executable=args.browser_executable,
             render_debug=render_debug,
         )

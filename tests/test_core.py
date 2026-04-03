@@ -101,6 +101,8 @@ class FetchTests(unittest.TestCase):
                 render_js=True,
                 render_wait=1.25,
                 render_timeout=12.0,
+                render_scroll=3,
+                render_scroll_to_bottom=True,
                 browser_executable="/tmp/chrome",
             )
 
@@ -114,6 +116,8 @@ class FetchTests(unittest.TestCase):
             browser_executable="/tmp/chrome",
             timeout=12.0,
             wait=1.25,
+            render_scroll=3,
+            render_scroll_to_bottom=True,
         )
 
     def test_render_js_bypasses_blocked_http_path(self) -> None:
@@ -188,6 +192,8 @@ class FetchTests(unittest.TestCase):
             render_js=False,
             render_wait=0.75,
             render_timeout=None,
+            render_scroll=0,
+            render_scroll_to_bottom=False,
             browser_executable=None,
             render_debug=None,
         ) -> str:
@@ -215,6 +221,8 @@ class FetchTests(unittest.TestCase):
             render_js=False,
             render_wait=0.75,
             render_timeout=None,
+            render_scroll=0,
+            render_scroll_to_bottom=False,
             browser_executable=None,
             render_debug=None,
         ) -> str:
@@ -244,6 +252,8 @@ class FetchTests(unittest.TestCase):
             render_js=False,
             render_wait=0.75,
             render_timeout=None,
+            render_scroll=0,
+            render_scroll_to_bottom=False,
             browser_executable=None,
             render_debug=None,
         ) -> str:
@@ -277,6 +287,8 @@ class FetchTests(unittest.TestCase):
                 render_js=True,
                 render_wait=1.5,
                 render_timeout=11.0,
+                render_scroll=4,
+                render_scroll_to_bottom=True,
                 browser_executable="/tmp/chrome",
             )
 
@@ -286,4 +298,6 @@ class FetchTests(unittest.TestCase):
             self.assertTrue(call.kwargs["render_js"])
             self.assertEqual(call.kwargs["render_wait"], 1.5)
             self.assertEqual(call.kwargs["render_timeout"], 11.0)
+            self.assertEqual(call.kwargs["render_scroll"], 4)
+            self.assertTrue(call.kwargs["render_scroll_to_bottom"])
             self.assertEqual(call.kwargs["browser_executable"], "/tmp/chrome")

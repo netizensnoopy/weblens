@@ -111,6 +111,16 @@ Render mode:
 weblens https://example.com/app \
   --render-js \
   --render-wait 2 \
+  --render-scroll 3 \
+  --browser-executable "$WEBLENS_CHROME"
+```
+
+Render mode with bounded scroll-to-bottom:
+
+```bash
+weblens https://example.com/long-page \
+  --render-js \
+  --render-scroll-to-bottom \
   --browser-executable "$WEBLENS_CHROME"
 ```
 
@@ -150,8 +160,24 @@ markdown = weblens.fetch(
     render_js=True,
     browser_executable="/path/to/chrome",
     render_wait=2.0,
+    render_scroll=3,
 )
 ```
+
+With bounded scroll-to-bottom:
+
+```python
+import weblens
+
+markdown = weblens.fetch(
+    "https://example.com/long-page",
+    render_js=True,
+    browser_executable="/path/to/chrome",
+    render_scroll_to_bottom=True,
+)
+```
+
+Use `render_scroll` when you want a bounded amount of additional content from a lazy-loaded page or feed. Use `render_scroll_to_bottom` for long but finite pages where a real bottom usually exists. Bottom mode is still bounded and is not intended for infinite feeds.
 
 Batch fetch:
 
