@@ -1,0 +1,39 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "weblens"
+version = "0.1.0"
+description = "Fetch live web pages into readable Markdown for scripts and agents."
+readme = "README.md"
+requires-python = ">=3.10"
+authors = [
+  { name = "OpenAI Codex" }
+]
+dependencies = [
+  "curl-cffi>=0.7.0",
+  "trafilatura>=1.9.0",
+]
+
+[project.optional-dependencies]
+speed = [
+  "selectolax>=0.3.21",
+]
+render = [
+  "nodriver>=0.46.1",
+]
+bench-compare = [
+  "beautifulsoup4>=4.12.0",
+  "selectolax>=0.3.21",
+]
+
+[project.scripts]
+weblens = "weblens.cli:main"
+weblens-bench = "weblens.bench:main"
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+
+[tool.setuptools.packages.find]
+where = ["src"]
