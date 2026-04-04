@@ -178,13 +178,3 @@ Comparison benchmarks:
 weblens-bench --compare-only
 weblens-bench --live-only --compare --url https://www.wikipedia.org/
 ```
-
-## Project Status
-
-Weblens already works well as a practical tool for:
-- terminal use
-- scripts and automation
-- MCP
-- AI and agent workflows
-
-The remaining work is mostly polish, docs, branding, and release shaping.
