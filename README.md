@@ -1,30 +1,55 @@
-# Weblens
+<p align="center">
+  <img src="docs/assets/weblensfullcrop.png" alt="Weblens" width="720">
+</p>
 
-Weblens fetches web pages and turns them into readable Markdown.
+<p align="center">
+  <a href="docs/USAGE.md#install"><img alt="Python 3.10+" src="https://img.shields.io/badge/python-3.10%2B-3776AB?logo=python&logoColor=white"></a>
+  <a href="docs/USAGE.md#what-weblens-is-good-at"><img alt="Markdown output" src="https://img.shields.io/badge/output-markdown-444444"></a>
+  <a href="docs/USAGE.md#render-mode"><img alt="Optional Chromium rendering" src="https://img.shields.io/badge/render-optional%20chromium-555555"></a>
+  <a href="docs/USAGE.md"><img alt="CLI Python MCP" src="https://img.shields.io/badge/interfaces-cli%20%7C%20python%20%7C%20mcp-666666"></a>
+</p>
 
-It is built for:
-- scripts and automation
-- LLM and agent pipelines
-- CLI use
-- MCP tool use
+<p align="center">
+  Weblens reads the web and turns pages into readable Markdown.
+</p>
 
-Weblens has two modes:
-- fast HTTP fetch for normal pages
-- optional Chromium rendering for JavaScript-heavy pages
+<p align="center">
+  Built for the terminal, scripts, automation, MCP tools, and AI workflows.
+</p>
+
+<p align="center">
+  <a href="docs/USAGE.md">Documentation</a> •
+  <a href="docs/USAGE.md#cli">CLI</a> •
+  <a href="docs/USAGE.md#python">Python</a> •
+  <a href="docs/USAGE.md#render-mode">Render Mode</a> •
+  <a href="docs/USAGE.md#benchmarks">Benchmarks</a>
+</p>
+
+## Why Weblens
+
+Weblens is a read tool for the web.
+
+Use it when you want:
+- the useful text from a page
+- Markdown instead of DOM noise
+- a fast HTTP path first
+- optional Chromium rendering when a page really needs it
+- one tool that works in the CLI, Python, and MCP
 
 ## What It Does
 
 - Fetches a URL with browser-like HTTP defaults
-- Extracts readable text as Markdown
+- Extracts readable content as Markdown
 - Supports cookies, headers, proxies, and timeouts
-- Can batch requests with `fetch_many()`
-- Can cache validator-based responses with `PageCache`
-- Can run as a CLI or MCP server
-- Can benchmark extraction and throughput
+- Supports JavaScript rendering with a local Chromium-based browser
+- Supports bounded render scrolling for lazy-loaded pages
+- Supports ordered concurrent batch fetching with `fetch_many()`
+- Supports validator-based caching with `PageCache`
+- Supports benchmarking for extraction and throughput
 
 ## Install
 
-Install from this repo:
+From this repo:
 
 ```bash
 python3 -m venv .venv
@@ -41,20 +66,19 @@ pip install -e ".[render]"
 pip install -e ".[bench-compare]"
 ```
 
-What they do:
 - `speed`: enables `selectolax` for a faster primary extractor
 - `render`: enables JavaScript rendering with `nodriver`
 - `bench-compare`: enables extra benchmark backends like BeautifulSoup
 
 ## Quick Start
 
-CLI:
+Basic CLI use:
 
 ```bash
 weblens https://www.wikipedia.org/
 ```
 
-Python:
+Basic Python use:
 
 ```python
 import weblens
@@ -63,59 +87,24 @@ markdown = weblens.fetch("https://www.wikipedia.org/")
 print(markdown)
 ```
 
-## When To Use `--render-js`
-
-Use render mode when:
-- the site is a JavaScript app
-- the fast path returns `JavaScriptRequiredError`
-- the site blocks the raw fetch path but works in a real Chromium session
-
-Example:
+Render a JS-heavy page:
 
 ```bash
-weblens https://www.spotify.com/ --render-js --browser-executable "$WEBLENS_CHROME"
-```
-
-## Chromium Setup For Render Mode
-
-Weblens does not bundle Chromium. For render mode, install a Chromium-based browser or point Weblens at one.
-
-If you downloaded Chrome for Testing, you can use it directly:
-
-```bash
-export WEBLENS_CHROME=/path/to/chrome
-weblens https://open.spotify.com/ --render-js --browser-executable "$WEBLENS_CHROME"
-```
-
-## CLI Usage
-
-Basic:
-
-```bash
-weblens https://example.com
-```
-
-With cookies, headers, proxy, and timeout:
-
-```bash
-weblens https://example.com \
-  --cookie session=abc123 \
-  --header "Accept-Language: en-US" \
-  --proxy http://127.0.0.1:8080 \
-  --timeout 15
-```
-
-Render mode:
-
-```bash
-weblens https://example.com/app \
+weblens https://www.spotify.com/ \
   --render-js \
-  --render-wait 2 \
+  --browser-executable "$WEBLENS_CHROME"
+```
+
+Load more of a lazy page:
+
+```bash
+weblens https://example.com/feed \
+  --render-js \
   --render-scroll 3 \
   --browser-executable "$WEBLENS_CHROME"
 ```
 
-Render mode with bounded scroll-to-bottom:
+Scroll to the bottom of a long finite page:
 
 ```bash
 weblens https://example.com/long-page \
@@ -124,100 +113,49 @@ weblens https://example.com/long-page \
   --browser-executable "$WEBLENS_CHROME"
 ```
 
-Render debug mode:
-
-```bash
-weblens https://example.com/app \
-  --render-js \
-  --browser-executable "$WEBLENS_CHROME" \
-  --debug-render \
-  --debug-render-html /tmp/page.html
-```
-
-Run as MCP:
-
-```bash
-weblens --mcp
-```
-
-## Python Usage
-
-Simple fetch:
-
-```python
-import weblens
-
-markdown = weblens.fetch("https://example.com")
-```
-
-With render mode:
+Python render example:
 
 ```python
 import weblens
 
 markdown = weblens.fetch(
-    "https://example.com/app",
+    "https://www.spotify.com/",
     render_js=True,
     browser_executable="/path/to/chrome",
-    render_wait=2.0,
-    render_scroll=3,
-)
-```
-
-With bounded scroll-to-bottom:
-
-```python
-import weblens
-
-markdown = weblens.fetch(
-    "https://example.com/long-page",
-    render_js=True,
-    browser_executable="/path/to/chrome",
+    render_wait=5.0,
     render_scroll_to_bottom=True,
 )
 ```
 
-Use `render_scroll` when you want a bounded amount of additional content from a lazy-loaded page or feed. Use `render_scroll_to_bottom` for long but finite pages where a real bottom usually exists. Bottom mode is still bounded and is not intended for infinite feeds.
+## Render Mode
 
-Batch fetch:
+Use `--render-js` when:
+- the page is a JavaScript app
+- the fast path returns `JavaScriptRequiredError`
+- the page works in a real browser session but not in raw HTML
 
-```python
-import weblens
+Weblens does not bundle Chromium. Point it at a local Chromium-based browser:
 
-results = weblens.fetch_many(
-    [
-        "https://www.wikipedia.org/",
-        "https://docs.python.org/3/",
-        "https://news.ycombinator.com/",
-    ],
-    concurrency=4,
-)
+```bash
+export WEBLENS_CHROME=/path/to/chrome
+weblens https://open.spotify.com/ --render-js --browser-executable "$WEBLENS_CHROME"
 ```
 
-Cache repeated requests:
+## Documentation
 
-```python
-import weblens
+- [Documentation and Examples](docs/USAGE.md)
 
-cache = weblens.PageCache()
+## Where It Shines
 
-first = weblens.fetch("https://docs.python.org/3/", cache=cache)
-second = weblens.fetch("https://docs.python.org/3/", cache=cache)
-```
+Weblens is especially good for:
+- saving articles, docs, and product pages as readable Markdown
+- feeding clean web content into LLMs
+- building terminal and Python automation around web reading
+- using one MCP tool to read the internet
+- reading JS-heavy pages only when needed
+- batch text collection across many URLs
 
-## Errors
-
-Weblens raises typed errors:
-
-- `NetworkError`
-- `BlockedError`
-- `AuthenticationError`
-- `JavaScriptRequiredError`
-- `ExtractionError`
-
-In render mode, if the browser succeeds but the final page still has no useful readable content, Weblens raises `ExtractionError`.
-
-## Benchmarks
+## Benchmarking
 
 Local extractor benchmarks:
 
@@ -241,29 +179,12 @@ weblens-bench --compare-only
 weblens-bench --live-only --compare --url https://www.wikipedia.org/
 ```
 
-Throughput benchmarks:
+## Project Status
 
-```bash
-weblens-bench --throughput-only \
-  --url https://www.wikipedia.org/ \
-  --url https://docs.python.org/3/
-```
+Weblens already works well as a practical tool for:
+- terminal use
+- scripts and automation
+- MCP
+- AI and agent workflows
 
-## Current Status
-
-Weblens is already useful as a real tool, but it is still a `0.x` project.
-
-Strong today:
-- fast text extraction
-- good CLI and Python ergonomics
-- useful render mode for harder sites
-- benchmark tooling
-
-Still improving:
-- broader hard-site compatibility
-- render-mode polish
-- more production polish before a `1.0` release
-
-## More Docs
-
-- [Usage And Use Cases](docs/USAGE.md)
+The remaining work is mostly polish, docs, branding, and release shaping.
