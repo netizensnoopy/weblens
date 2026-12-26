@@ -9,7 +9,7 @@ description = "Fetch live web pages into readable Markdown for scripts and agent
 readme = "README.md"
 requires-python = ">=3.10"
 authors = [
-  { name = "OpenAI Codex" }
+  { name = "netizensnoopy" }
 ]
 dependencies = [
   "curl-cffi>=0.7.0",
