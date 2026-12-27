@@ -47,7 +47,10 @@ Use it when you want:
 - Supports validator-based caching with `PageCache`
 - Supports benchmarking for extraction and throughput
 
-## Install
+# Starting with Agensi
+Weblens can also work well using Agensi: https://www.agensi.io/skills/weblens-fetch-any-website-into-a-markdown-file
+
+## Manual Install
 
 From this repo:
 
@@ -71,9 +74,6 @@ pip install -e ".[bench-compare]"
 - `bench-compare`: enables extra benchmark backends like BeautifulSoup
 
   
-# Starting with Agensi
-Weblens can also work well using Agensi: https://www.agensi.io/skills/weblens-fetch-any-website-into-a-markdown-file
-
 
 ## Quick Start
 
