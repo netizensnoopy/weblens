@@ -70,7 +70,10 @@ pip install -e ".[bench-compare]"
 - `render`: enables JavaScript rendering with `nodriver`
 - `bench-compare`: enables extra benchmark backends like BeautifulSoup
 
+  
+## Why Weblens
 Or consider using Weblens via Agensi: https://www.agensi.io/skills/weblens-fetch-any-website-into-a-markdown-file
+
 
 ## Quick Start
 
