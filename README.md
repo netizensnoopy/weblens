@@ -72,7 +72,7 @@ pip install -e ".[bench-compare]"
 
   
 ## Starting with Agensi
-Consider using Weblens via Agensi: https://www.agensi.io/skills/weblens-fetch-any-website-into-a-markdown-file
+Weblens also works well with Agensi: https://www.agensi.io/skills/weblens-fetch-any-website-into-a-markdown-file
 
 
 ## Quick Start
