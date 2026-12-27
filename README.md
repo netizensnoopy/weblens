@@ -7,6 +7,7 @@
   <a href="docs/USAGE.md#what-weblens-is-good-at"><img alt="Markdown output" src="https://img.shields.io/badge/output-markdown-444444"></a>
   <a href="docs/USAGE.md#render-mode"><img alt="Optional Chromium rendering" src="https://img.shields.io/badge/render-optional%20chromium-555555"></a>
   <a href="docs/USAGE.md"><img alt="CLI Python MCP" src="https://img.shields.io/badge/interfaces-cli%20%7C%20python%20%7C%20mcp-666666"></a>
+  <a href="https://www.tensorblock.co/mcp/servers/github-netizensnoopy-weblens-bee59ded"><img src="https://mcp-index.tensorblock.co/v1/servers/github-netizensnoopy-weblens-bee59ded/badge.svg" alt="Indexed on TensorBlock MCP Index" /></a>
 </p>
 
 <p align="center">
