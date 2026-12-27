@@ -71,8 +71,8 @@ pip install -e ".[bench-compare]"
 - `bench-compare`: enables extra benchmark backends like BeautifulSoup
 
   
-## Why Weblens
-Or consider using Weblens via Agensi: https://www.agensi.io/skills/weblens-fetch-any-website-into-a-markdown-file
+## Starting with Agensi
+Consider using Weblens via Agensi: https://www.agensi.io/skills/weblens-fetch-any-website-into-a-markdown-file
 
 
 ## Quick Start
