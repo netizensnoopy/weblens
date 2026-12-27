@@ -48,7 +48,7 @@ Use it when you want:
 - Supports benchmarking for extraction and throughput
 
 # Starting with Agensi
-Weblens can also work well using Agensi: https://www.agensi.io/skills/weblens-fetch-any-website-into-a-markdown-file
+Weblens also works well using Agensi: https://www.agensi.io/skills/weblens-fetch-any-website-into-a-markdown-file
 
 ## Manual Install
 
